@@ -23,13 +23,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyp
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--board);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);background-image:radial-gradient(ellipse at 20% 0%,#24392e 0,transparent 60%),radial-gradient(ellipse at 90% 100%,#203329 0,transparent 55%)}
 .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
-h1{font:800 clamp(32px,5vw,50px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font:800 clamp(26px,3.4vw,36px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.ps{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(244,241,228,.2)}
+.ps-main{font:700 clamp(22px,3vw,34px)/1.22 Archivo,system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 22px;max-width:46ch;color:var(--chalk)}
+.ps-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;max-width:1100px}
+@media(max-width:700px){.ps-cols{grid-template-columns:minmax(0,1fr)}}
+.ps-cols h2{font:700 15px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--yel);margin:0 0 4px}
+.ps-cols p{margin:0;font-size:16px;color:#d9dfd4}
 .sub{margin:8px 0 0;color:#cfd6cb;max-width:60ch;font-size:16px}
 .stats{display:flex;gap:22px;flex-wrap:wrap}
 .stat b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:#cfd6cb}
 nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
-nav button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;background:none;border:0;color:#cfd6cb;padding:14px 16px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button{flex:none;font:700 15px/1 "Atkinson Hyperlegible",sans-serif;background:none;border:0;color:#cfd6cb;padding:14px 16px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
 nav button:hover{color:var(--chalk)}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{padding-block:28px 64px}
@@ -105,6 +111,13 @@ kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-rad
 
 <header class="pad">
   <div class="wrap">
+    <section class="ps" aria-label="Problem statement">
+      <p class="ps-main">In my philosophy class, the long and complex readings we're asked to analyze in a short time make it extremely difficult to show a high-level understanding of the text that stands up to pushback from peers.</p>
+      <div class="ps-cols">
+        <div><h2>Evidence</h2><p>When my group presents, I've had to spend 4–6 more hours a week on the reading than my classmates to get full marks, which is hard to fit into a busy schedule. When I couldn't find that time, my presentation and participation grade for the week dropped from 10/10 to 8/10 or below.</p></div>
+        <div><h2>Goal</h2><p>I can answer just about every question peers or teachers raise, my participation and presentation grades go up, and I spend less time on the reading than in previous weeks.</p></div>
+      </div>
+    </section>
     <div class="top">
       <div>
         <h1>Freire Pushback Trainer</h1>
@@ -421,13 +434,13 @@ function stats(){
 
 /* tabs */
 const TABS=["gauntlet","drill","spot","ammo"];
-function show(t){
+function show(t,user){
   if(!TABS.includes(t))t="gauntlet";
   TABS.forEach(x=>{$("#"+x).hidden=x!==t});
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
+  if(user&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab,true));
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* gauntlet */
