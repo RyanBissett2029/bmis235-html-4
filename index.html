@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Freire Pushback Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and focused
+   IDEA a culture-circle chalkboard: the objection is posed as a problem, you answer it
+   PICTURE the live objection card: peer, their pushback, your four possible answers
+   COLOUR white ground, chalkboard green band, chalk yellow accent, coral for pushback, green for holds-up
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT board band with title and tabs; below, card left and coach panel right; phone stacks card then coach */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111814);--ink:light-dark(#16201b,#e8eee9);--soft:light-dark(#55635b,#a5b3aa);--panel:light-dark(#f2f5f2,#18221d);--line:light-dark(#d6ddd8,#2b3832);--board:#1a2a22;--chalk:#f4f1e4;--yel:#f2c230;--coral:light-dark(#c8432f,#ff7c66);--good:light-dark(#18794e,#4fcf91);--coralbg:light-dark(#fbe9e5,#3a1f1a);--goodbg:light-dark(#e3f4ea,#163325)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--board);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);background-image:radial-gradient(ellipse at 20% 0%,#24392e 0,transparent 60%),radial-gradient(ellipse at 90% 100%,#203329 0,transparent 55%)}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;color:#cfd6cb;max-width:60ch;font-size:16px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#cfd6cb}
+nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+nav button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;background:none;border:0;color:#cfd6cb;padding:14px 16px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--chalk)}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 64px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.peer{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 20px Archivo,sans-serif;color:#fff;flex:none}
+.peer b{display:block}
+.peer span{color:var(--soft);font-size:14px}
+.tag{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.obj{font:600 clamp(20px,2.4vw,26px)/1.3 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 22px;padding-left:16px;border-left:4px solid var(--coral)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--panel);font-weight:700;font-size:14px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--coral);background:var(--coralbg)}
+.opt.dim{opacity:.55}
+.fb{margin-top:20px;border-radius:14px;padding:18px 20px;background:var(--bg);border:1px solid var(--line)}
+.fb h3{margin:0 0 6px;font:800 20px/1.2 Archivo,sans-serif}
+.fb.ok h3{color:var(--good)}
+.fb.no h3{color:var(--coral)}
+.fb p{margin:8px 0}
+.fb .lab{font-weight:700}
+.say{background:var(--panel);border-radius:10px;padding:12px 14px;font-style:italic}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{font:700 16px/1 "Atkinson Hyperlegible",sans-serif;padding:13px 20px;border-radius:11px;border:0;background:var(--board);color:var(--chalk);cursor:pointer;min-height:44px}
+:root[data-theme=dark] .btn{background:var(--yel);color:#1a2a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--yel);color:#1a2a22}}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.side{display:grid;gap:18px}
+.side h2,.sec h2{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .5s}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.mrow b{font:800 28px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--coral)}.dots i.now{background:var(--ink)}
+.moves{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.moves li{padding-left:14px;border-left:3px solid var(--yel);font-size:15px}
+.moves b{display:block;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:700 14px/1 "Atkinson Hyperlegible",sans-serif;padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flash{min-height:300px;display:grid;place-items:center;text-align:center;cursor:pointer;position:relative}
+.flash .term{font:800 clamp(28px,4vw,42px)/1.1 Archivo,sans-serif;letter-spacing:-.02em}
+.flash .hint{color:var(--soft);font-size:14px;margin-top:12px}
+.flash .def{font-size:18px;max-width:58ch;margin:12px auto 0}
+.flash blockquote{margin:14px auto 0;max-width:58ch;color:var(--soft);font-style:italic;font-size:16px}
+.flash .pg{position:absolute;top:16px;right:18px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.bar .meter{height:10px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sec{margin-top:32px}
+.ammo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.ammo{grid-template-columns:minmax(0,1fr)}}
+.ammo h3{font:800 22px/1.15 Archivo,sans-serif;margin:0 0 4px}
+.ammo .arc{color:var(--soft);font-size:15px;margin:0 0 14px}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q b{display:block;font-size:15px}
+.q i{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+.q .tag{margin-top:6px}
+.scen{font-size:19px;line-height:1.5;margin:0 0 20px}
+.small{font-size:14px;color:var(--soft)}
+.sum li{margin:8px 0}
+kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="pad">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Freire Pushback Trainer</h1>
+        <p class="sub"><i>Pedagogy of the Oppressed</i>, chapters 1–3. Practise answering the questions peers will throw at your synthesis, then drill the terms you need to answer them.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stBest">0</b><span>Best Q&amp;A score</span></div>
+        <div class="stat"><b id="stMaster">0%</b><span>Terms mastered</span></div>
+        <div class="stat"><b id="stSpot">0</b><span>Scenarios solved</span></div>
+      </div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" data-tab="gauntlet">Q&amp;A gauntlet</button>
+      <button role="tab" data-tab="drill">Term drill</button>
+      <button role="tab" data-tab="spot">Spot the pedagogy</button>
+      <button role="tab" data-tab="ammo">Quote bank</button>
+    </nav>
+  </div>
+</header>
+
+<main class="pad">
+  <div class="wrap">
+    <section id="gauntlet" class="grid">
+      <div id="gCard" class="card"></div>
+      <aside class="side">
+        <div class="card">
+          <h2>Credibility with the room</h2>
+          <div class="mrow"><b id="gCred">40</b><span class="small" id="gRound">Objection 1 of 6</span></div>
+          <div class="meter"><i id="gMeter" style="width:40%"></i></div>
+          <div class="dots" id="gDots"></div>
+        </div>
+        <div class="card">
+          <h2>Four moves that survive pushback</h2>
+          <ul class="moves">
+            <li><b>Concede, then distinguish</b>Grant what's fair in the objection, then show the line Freire draws that it misses.</li>
+            <li><b>Cite the page</b>One short quote with a page number beats three minutes of paraphrase.</li>
+            <li><b>Connect the chapters</b>Show how Ch. 1's oppressor–oppressed contradiction becomes Ch. 2's teacher–student one, and how Ch. 3 tries to resolve it.</li>
+            <li><b>Pose it back as a problem</b>Turn the challenge into a question for the room. That's Freire's own method, and it earns participation points.</li>
+          </ul>
+        </div>
+        <p class="small">Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> for next.</p>
+      </aside>
+    </section>
+
+    <section id="drill" hidden>
+      <div class="grid">
+        <div>
+          <div class="chips" id="dCh"></div>
+          <div class="chips" id="dMode"></div>
+          <div id="dCard"></div>
+        </div>
+        <aside class="side">
+          <div class="card">
+            <h2>Mastery by chapter</h2>
+            <div id="dBars"></div>
+            <p class="small" style="margin-top:12px">A term counts as mastered after you get it right twice in a row. Terms you miss come back first.</p>
+          </div>
+          <div class="card">
+            <h2>How to use this</h2>
+            <p class="small" style="margin:0"><b>Flip</b>: say the definition out loud before you reveal it. <b>Quiz</b>: pick the term from its definition. Ten minutes before class beats an hour of re-reading.</p>
+            <div class="row"><button class="btn ghost" id="dReset">Reset progress</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="spot" hidden>
+      <div class="grid">
+        <div id="sCard" class="card"></div>
+        <aside class="side">
+          <div class="card">
+            <h2>Why this helps in discussion</h2>
+            <p class="small" style="margin:0">Participation rewards connecting the text to your own life and to other classes. Practise spotting Freire's ideas in ordinary situations, and you'll have ready-made examples when you need one.</p>
+          </div>
+          <div class="card">
+            <h2>This round</h2>
+            <div class="mrow"><b id="sScore">0 / 0</b><span class="small">correct</span></div>
+            <div class="dots" id="sDots"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ammo" hidden>
+      <div class="ammo" id="aGrid"></div>
+      <p class="small sec">Page numbers follow the 30th Anniversary Edition (Bloomsbury, 2014). The Chapter 3 PDF has no page numbers, so Chapter 3 quotes give the section instead.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const OBJ=[
+{who:"Theo",role:"Circle member",c:"#c8432f",ch:"Ch. 1",q:"Freire says “never in history has violence been initiated by the oppressed.” Isn't that just a blank check for revolutionary violence?",
+ best:"No. Freire defines violence as structural: any situation where A exploits B “constitutes violence, even when sweetened by false generosity” (p. 55). So the claim is about who creates the relationship. He also limits the response: once the new regime “hardens into a dominating bureaucracy,” the struggle has lost its humanist dimension (p. 57).",
+ bad:[["He means violence is fine as long as it serves a good cause.","Freire rejects “merely reversing the terms of the contradiction” (p. 56). An act is judged by whether it stops people being more fully human, not by its cause."],
+      ["Freire is a pacifist, so he rejects every use of force.","He says restraints on former oppressors “do not constitute oppression” (p. 56). He isn't a pacifist, and the room will know it."],
+      ["It's a historical claim, and historians have backed it up.","It's a conceptual claim that follows from his definition of violence. Defending it as history invites counterexamples you can't win."]],
+ move:"Concede, then distinguish",cite:"“With the establishment of a relationship of oppression, violence has already begun.” (p. 55)",
+ say:"“Freire is defining violence as the oppressive relationship itself, so by definition the oppressed don't start it. But he isn't writing a blank check: if the oppressed just swap places, or harden into a bureaucracy, it stops being liberation (p. 57).”"},
+{who:"Maya",role:"Circle member",c:"#2f6fd0",ch:"Ch. 2",q:"If teachers and students are supposed to be “simultaneously teachers and students,” does Freire think expertise doesn't matter? Should the professor just stop teaching?",
+ best:"No. His target is the teacher who “confuses the authority of knowledge with his or her own professional authority” (p. 73). Authority stays, but it “must be on the side of freedom, not against it” (p. 80). The problem-posing teacher still presents material, then “re-considers her earlier considerations as the students express their own” (p. 81).",
+ bad:[["Yes. Freire thinks teachers have nothing real to offer.","That overclaims. The problem-posing educator still presents material (p. 81). What changes is who owns the object being studied."],
+      ["It only applies to adult literacy in Brazil, not to a college class.","He says the narrative relationship shows up “at any level, inside or outside the school” (p. 71)."],
+      ["The teacher should hide what they know so students feel equal.","That's manipulation. Freire wants dialogue built on trust, and trust needs words to match deeds (Ch. 3)."]],
+ move:"Cite the page",cite:"“In order to function, authority must be on the side of freedom, not against it.” (p. 80)",
+ say:"“Freire keeps expertise. What he rejects is turning the authority of knowledge into professional authority over students. The professor still brings material, but it goes on the table for everyone to work on instead of being deposited.”"},
+{who:"Jordan",role:"Classmate",c:"#7a4fc0",ch:"Ch. 2–3",q:"Isn't it ironic? Freire wrote a book and we're absorbing it. Isn't reading Freire just banking education?",
+ best:"Banking describes a relationship, not a medium. In Ch. 3 Freire explicitly includes “reading and discussion of… book chapters” as a resource, “as long as it is carried out within a problem-posing” approach. A text can be a “cognizable object” that “intermediates the cognitive actors” (p. 79). It becomes banking only if we memorize his terms instead of testing them.",
+ bad:[["Yes, so we can set his argument aside.","The irony doesn't refute anything. And Freire already answered it in Ch. 3."],
+      ["No, it isn't banking because Freire is right.","Being right doesn't decide whether something is banking. Correct content can still be deposited. Method is the issue."],
+      ["Freire says only spoken dialogue counts, so every book is banking.","He recommends reading articles, newspaper editorials and book chapters, followed by discussion (Ch. 3)."]],
+ move:"Pose it back as a problem",cite:"“Liberating education consists in acts of cognition, not transferrals of information.” (p. 79)",
+ say:"“Good catch, and Freire saw it coming. Banking is about the relationship, not the format. He lists book chapters as a resource as long as they're discussed as problems. So the real question for us is whether we're testing his claims or just memorizing them.”"},
+{who:"Priya",role:"Classmate",c:"#d07a1f",ch:"Ch. 1",q:"Freire says the oppressed often become “sub-oppressors.” Isn't that blaming the victims?",
+ best:"He explains it through the situation, not their character. Their thought “has been conditioned by the contradictions of the concrete, existential situation” (p. 45). In the overseer example, he gets harsher because “oppression remains unchanged” (p. 46). Fatalism is “the fruit of an historical and sociological situation, not an essential characteristic” (p. 61).",
+ bad:[["Yes. Freire holds the oppressed partly responsible.","The text says otherwise. He puts the cause in internalized oppression (adhesion), not in moral failure."],
+      ["It's just human nature: power corrupts everyone.","Freire explicitly rejects essential traits (p. 61). If it were human nature, liberation would be impossible."],
+      ["It only happens after a revolution succeeds.","He says it happens “during the initial stage of the struggle” (p. 45) and gives everyday examples, like the overseer."]],
+ move:"Connect the chapters",cite:"“The shadow of their former oppressor is still cast over them.” (p. 46)",
+ say:"“He's diagnosing, not blaming. The oppressed have taken in the oppressor as their model of what a person is (p. 45). That's why the overseer gets harsher: the situation hasn't changed. Naming it is the first step to getting out of it.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Ch. 3",q:"Your synthesis says dialogue is central. What's the difference between Freire's dialogue and a good debate?",
+ best:"A debate is about winning. Freire's dialogue is “the encounter between men, mediated by the world, in order to name the world.” It isn't a “simple exchange of ideas to be consumed,” and it isn't a “hostile, polemical argument” aimed at “the imposition of their own truth.” It needs love, humility, faith in people, hope and critical thinking, and trust comes out of it.",
+ bad:[["Dialogue means everyone ends up agreeing.","Freire never says that. Dialogue aims at naming and transforming the world, not at consensus."],
+      ["Dialogue is any conversation between two or more people.","Too thin. Freire lists conditions it has to meet: love, humility, faith, hope and critical thinking (Ch. 3)."],
+      ["There's no real difference. It's just Freire's word for discussion.","Ch. 3 contrasts dialogue with both debate and idea-swapping. Missing that loses the point."]],
+ move:"Cite the page",cite:"“Nor yet is it a hostile, polemical argument between those who are committed neither to the naming of the world, nor to the search for truth.” (Ch. 3, opening)",
+ say:"“Debate is about winning. Dialogue, for Freire, is people naming a shared world together so they can change it. It requires humility (‘neither utter ignoramuses nor perfect sages’) and it produces trust instead of a winner.”"},
+{who:"Theo",role:"Circle member",c:"#c8432f",ch:"Ch. 3",q:"Dialogue requires “faith in people.” But what if people are just wrong, or bigoted? Isn't that naive?",
+ best:"Freire saw this coming: “His faith, however, is not naïve.” The dialogical person knows people can be “impaired” by alienation and treats that as “a challenge to which he must respond.” And even when people's thinking is “superstitious or naïve, it is only as they rethink their assumptions in action that they can change.” A lecture won't do it, as the drunkard codification shows.",
+ bad:[["Freire assumes people are always right.","He explicitly calls the dialogical person “critical,” aware that alienation impairs people."],
+      ["If they're wrong, the educator should correct them with the facts.","That's banking. Freire says a moralistic educator lecturing about alcoholism would fail (Ch. 3)."],
+      ["He means religious faith.","No. It's “faith in their power to make and remake, to create and re-create” (Ch. 3)."]],
+ move:"Concede, then distinguish",cite:"“Faith in people is an a priori requirement for dialogue… His faith, however, is not naïve.” (Ch. 3)",
+ say:"“Fair, and Freire agrees people can be impaired. His faith is critical, not naive. The point is that correcting people from above doesn't work. In the tenement codification, a sermon would have missed what the men actually felt.”"},
+{who:"Maya",role:"Circle member",c:"#2f6fd0",ch:"Ch. 2",q:"What's actually wrong with banking if students still learn the material? I memorized my times tables and I turned out fine.",
+ best:"Facts aren't the problem. The problem is memorizing without “perceiving what four times four really means” (p. 71). Banking produces adaptation: “The more students work at storing the deposits… the less they develop the critical consciousness” (p. 73). That serves the interest in “changing the consciousness of the oppressed, not the situation which oppresses them” (p. 74).",
+ bad:[["Freire thinks memorizing anything is oppression.","Overclaim. His concern is memorization as the whole relationship, with students as containers."],
+      ["Banking just means students are paying tuition.","It's a metaphor: deposits into empty accounts (p. 72)."],
+      ["Banking is bad because it's boring.","Too shallow. Freire's charge is political: it domesticates people and stops them seeing the world as changeable."]],
+ move:"Concede, then distinguish",cite:"“The more completely they accept the passive role imposed on them, the more they tend simply to adapt to the world as it is.” (p. 73)",
+ say:"“Memorizing isn't the issue. The issue is when that's all education is. Freire's example is ‘four times four’: you can repeat it without knowing what it means. The cost isn't knowledge, it's critical consciousness. Students learn to adapt instead of question.”"},
+{who:"Jordan",role:"Classmate",c:"#7a4fc0",ch:"Ch. 1 & 3",q:"Freire says reflection without action is “verbalism.” Isn't that exactly what we're doing in a philosophy class: talking without doing?",
+ best:"It's a fair challenge, and his framework applies to us too. Ch. 3: when the word loses action it becomes “verbalism… an alienated and alienating blah”; when it loses reflection it becomes “activism.” But Ch. 1 says insisting on reflection “is not a call to armchair revolution… true reflection leads to action” (p. 66). The question is whether our discussion connects to anything we'll do.",
+ bad:[["No. Reading Freire already counts as action.","Defensive and weak. Freire separates reflection from action and needs both together for praxis."],
+      ["Yes, so philosophy class is pointless.","Concedes too much. Freire treats naming the world as the start of transforming it."],
+      ["Verbalism just means using too many big words.","It means words cut off from action (Ch. 3, n. 1)."]],
+ move:"Pose it back as a problem",cite:"“Sacrifice of action = verbalism. Sacrifice of reflection = activism.” (Ch. 3, n. 1)",
+ say:"“Fair hit. By Freire's own definitions, words without action are verbalism. But he also says real reflection leads to action (p. 66). So I'd ask the room: what would make our discussion a praxis rather than ‘blah’?”"},
+{who:"Priya",role:"Classmate",c:"#d07a1f",ch:"Ch. 1",q:"Freire says the oppressor can't lead liberation. So people with privilege can't help at all?",
+ best:"They can, and their role is “fundamental” (p. 60). But they bring “a lack of confidence in the people's ability to think,” which risks false generosity. His test is trust: “A real humanist can be identified more by his trust in the people… than by a thousand actions in their favor without that trust” (p. 60). Solidarity means fighting “at their side” (p. 49).",
+ bad:[["Right, they should stay out entirely.","He says converts play a “fundamental role” (p. 60)."],
+      ["They help by giving generously.","That's exactly the false generosity Freire warns about (p. 44)."],
+      ["They should lead, since they have the resources.","Converts who think they “must be the executors of the transformation” are the problem (p. 60)."]],
+ move:"Cite the page",cite:"“They talk about the people, but they do not trust them; and trusting the people is the indispensable precondition for revolutionary change.” (p. 60)",
+ say:"“Freire says they matter. He calls their role fundamental. The catch is trust. Converts tend to think they have to run things. His line is that one act of real trust beats a thousand favours done without it.”"},
+{who:"Theo",role:"Circle member",c:"#c8432f",ch:"Ch. 1",q:"So charity is “false generosity”? Should our club stop running food drives?",
+ best:"Freire's distinction is whether the giving depends on the injustice continuing. False generosity draws on an unjust order that is “the permanent fount of this generosity” (p. 44). True generosity fights “to destroy the causes which nourish false charity,” so hands are “extended less and less in supplication” (p. 45). He also says humanization “cannot fail to include” having more to eat (p. 68).",
+ bad:[["Yes. Freire rejects charity entirely.","Overclaim. He says having more to eat is part of humanization (p. 68)."],
+      ["Charity is fine as long as you mean well.","Intentions aren't the test. He describes “well-intentioned bank-clerk teachers” who still dehumanize (p. 75)."],
+      ["False generosity means pretending to give but not actually giving.","The giving is real. What's false is that it depends on the conditions that make it necessary."]],
+ move:"Concede, then distinguish",cite:"“True generosity consists precisely in fighting to destroy the causes which nourish false charity.” (p. 45)",
+ say:"“Keep the food drive. Freire says food is part of humanization. His question is whether we also go after why people are hungry and treat them as partners. If we only give, and need the problem to keep existing, that's false generosity.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Ch. 3",q:"Thematic investigation sends experts into a community with notebooks, a psychologist and a sociologist. Isn't that treating people as objects of study?",
+ best:"Freire names this danger himself: “the danger lies in the risk of shifting the focus of the investigation from the meaningful themes to the people themselves.” His safeguards are local volunteers as co-investigators, evaluation meetings held in the area, residents' representatives in “all activities,” and people checking the final analysis (n. 32). The object isn't persons but “the thought-language with which men and women refer to reality.”",
+ bad:[["No, because the experts have good intentions.","Good intentions don't settle it for Freire. Cultural invasion happens “good intentions notwithstanding” (Ch. 3)."],
+      ["Yes, and Freire admits it can't be avoided.","He builds the method around avoiding it. Co-investigation is the whole point."],
+      ["The psychologist and sociologist make it objective, so that's fine.","Freire rejects detached ‘objectivity’. Including people as investigators is what keeps it valid."]],
+ move:"Concede, then distinguish",cite:"“The methodology proposed requires that the investigators and the people… should act as co-investigators.” (Ch. 3)",
+ say:"“That tension is real, and Freire flags it himself. The danger is focusing on the people instead of their themes. So he makes residents co-investigators at every stage, including checking the final analysis.”"},
+{who:"Maya",role:"Circle member",c:"#2f6fd0",ch:"Ch. 1 & 3",q:"What is a “limit-situation” and why should I care? It sounds like jargon.",
+ best:"It's a barrier that looks fixed but is historical. Following Vieira Pinto, limit-situations are not “the impassable boundaries where possibilities end, but the real boundaries where all possibilities begin.” What matters is perception: “it is not the limit-situations in and of themselves which create a climate of hopelessness, but rather how they are perceived.” Seeing them as obstacles you can overcome leads to limit-acts and the “untested feasibility.” It echoes Ch. 1: oppression seen “not as a closed world… but as a limiting situation which they can transform” (p. 49).",
+ bad:[["A limit-situation is a situation that can never change.","The reverse. Freire uses Vieira Pinto precisely to drop that pessimistic reading."],
+      ["It's a personal psychological limit, like test anxiety.","It's historical and social, for example underdevelopment and dependency (Ch. 3)."],
+      ["It's just another word for oppression.","Close, but it misses the key point: perception. The same situation can be read as a fetter or as an insurmountable wall."]],
+ move:"Connect the chapters",cite:"“…not ‘the impassable boundaries where possibilities end, but the real boundaries where all possibilities begin.’” (Ch. 3, n. 15)",
+ say:"“A limit-situation is a wall that turns out to be a frontier. Freire's point is that hopelessness comes from how we perceive it. Read it as changeable and you get limit-acts aimed at an ‘untested feasibility.’ It's Ch. 1's ‘limiting situation which they can transform,’ worked out in detail.”"},
+{who:"Jordan",role:"Classmate",c:"#7a4fc0",ch:"Ch. 1",q:"Freire says the oppressed have a “fear of freedom.” Doesn't everyone want freedom?",
+ best:"Freedom isn't free of cost. It would require them “to eject this image” of the oppressor “and replace it with autonomy and responsibility” (p. 47). They “prefer the security of conformity” (p. 48), and resisting threatens comrades who fear “still greater repression” (p. 47). That's the duality: they are at once “themselves and the oppressor whose consciousness they have internalized” (p. 48).",
+ bad:[["Freire thinks the oppressed are lazy.","He rejects the oppressors' view that the oppressed are “lazy” (p. 59, p. 64)."],
+      ["Fear of freedom only affects the oppressed.","Footnote 3: oppressors fear losing the “freedom” to oppress (p. 46)."],
+      ["It means they don't understand what freedom is.","They may understand it well. They fear the risk and responsibility it brings."]],
+ move:"Cite the page",cite:"“Freedom is acquired by conquest, not by gift. It must be pursued constantly and responsibly.” (p. 47)",
+ say:"“Wanting freedom and fearing it can coexist. Freire says freedom means ejecting the oppressor you've internalized and taking on full responsibility. Conformity feels safer. And he notes oppressors have their own version: fear of losing the ‘freedom’ to oppress.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Ch. 1–2",q:"How do Chapters 1 and 2 connect? Why does a book about oppression spend a chapter on classrooms?",
+ best:"The banking list “mirror[s] oppressive society as a whole” (p. 73). The teacher–student contradiction is a small-scale version of the oppressor–oppressed contradiction, and both are resolved by reconciling the poles, not reversing them (“teacher-student with students-teachers,” p. 80). Ch. 1 already said “political action on the side of the oppressed must be pedagogical action” (p. 66), and Ch. 2 ends by saying leaders cannot use banking “as an interim measure” (p. 86).",
+ bad:[["They aren't really connected. Ch. 2 changes the subject to education.","The title is Pedagogy of the Oppressed. Education is the method of liberation in every chapter."],
+      ["Ch. 2 says teachers are the oppressors.","Too literal. Banking teachers can be “well-intentioned” (p. 75). It's the structure that mirrors oppression."],
+      ["Ch. 1 is theory and Ch. 2 is practical tips.","Ch. 2 is just as theoretical: consciousness, intentionality, necrophily."]],
+ move:"Connect the chapters",cite:"“…the following attitudes and practices, which mirror oppressive society as a whole.” (p. 73)",
+ say:"“Ch. 2 is Ch. 1 in miniature. The teacher–student contradiction mirrors the oppressor–oppressed one, and in both the answer is reconciling the poles, not flipping them. That's why Freire says revolutionaries must be dialogical from the outset (p. 86).”"}
+];
+
+const SHORT=["No. He defines violence as the oppressive relationship itself, and he condemns the oppressed just swapping places.",
+"No. Expertise stays, but authority has to serve students' freedom instead of being held over them.",
+"Only if we just memorize it. Banking is a relationship, and he says book chapters work when discussed as problems.",
+"No. He blames the situation they've internalized, not their character.",
+"A debate tries to win. Dialogue names a shared world together and requires humility and faith in people.",
+"His faith is critical, not naive. People can be impaired, but lecturing them won't change their thinking.",
+"Facts are fine. The cost is that students learn to adapt instead of developing critical consciousness.",
+"Fair hit. By his own definitions we risk verbalism, unless our reflection connects to action.",
+"They can, and their role is fundamental, but only if they trust the people instead of running things.",
+"Keep the drive, but also go after why people are hungry. Giving that needs the problem to continue is the false kind.",
+"He names that danger himself and makes residents co-investigators at every stage.",
+"A barrier that looks fixed but is historical. Hopelessness comes from how it's perceived.",
+"Freedom means ejecting the internalized oppressor and taking on responsibility. Conformity feels safer.",
+"Ch. 2's teacher–student contradiction mirrors Ch. 1's oppressor–oppressed one. Both are resolved by reconciling the poles."];
+OBJ.forEach((o,i)=>o.b=SHORT[i]);
+const CARDS=[
+["1","Humanization","Our vocation: becoming more fully human as unfinished beings aware of being unfinished. Dehumanization is a distortion of it, not a destiny.","“…only the first is the people's vocation.”","p. 43"],
+["1","Oppressor–oppressed contradiction","The dialectical conflict that dehumanizes both sides. It's resolved by a new person who is neither oppressor nor oppressed, not by swapping places.","“…no longer oppressor nor longer oppressed, but human in the process of achieving freedom.”","p. 49"],
+["1","False generosity","Giving that depends on the unjust order continuing. The giver needs the injustice to keep being generous.","“An unjust social order is the permanent fount of this ‘generosity’.”","p. 44"],
+["1","True generosity","Fighting to destroy the causes of need, so people have to ask for help less and less.","“…fighting to destroy the causes which nourish false charity.”","p. 45"],
+["1","Sub-oppressors (adhesion)","Early in the struggle, the oppressed take the oppressor as their model of a person and aim to become oppressors themselves.","“…for them, to be men is to be oppressors.”","p. 45"],
+["1","Fear of freedom","The oppressed fear freedom because it demands ejecting the internalized oppressor and taking on autonomy and responsibility.","“Freedom is acquired by conquest, not by gift.”","p. 47"],
+["1","Prescription","Imposing one person's choice on another, so the person prescribed to conforms to the prescriber's consciousness.","“…the behavior of the oppressed is a prescribed behavior.”","p. 47"],
+["1","Duality of the oppressed","The oppressed are at once themselves and the oppressor they have internalized. They act as “hosts” of the oppressor.","“They are at one and the same time themselves and the oppressor.”","p. 48"],
+["1","Praxis","Reflection and action on the world in order to transform it. Neither one alone is enough.","“…reflection and action upon the world in order to transform it.”","p. 51"],
+["1","Objectivism vs. subjectivism","Objectivism: a world without people. Subjectivism: people without a world. Freire holds the two in dialectical relationship.","“…subjectivity and objectivity in constant dialectical relationship.”","p. 50"],
+["1","Horizontal violence","The oppressed lash out at each other over petty things instead of at the oppressor.","“…striking out at their own comrades for the pettiest reasons.”","p. 62"],
+["1","Self-depreciation","The oppressed absorb the oppressors' view of them and come to believe they're ignorant and incapable.","“…in the end they become convinced of their own unfitness.”","p. 63"],
+["1","Fatalism","Accepting oppression as fate or God's will. It comes from the historical situation, not from a people's nature.","“What can I do? I'm only a peasant.”","p. 61"],
+["1","Oppressor consciousness","A possessive, necrophilic consciousness that turns everything into an object to own. For it, to be is to have.","“For them, to be is to have and to be the class of the ‘haves.’”","p. 58"],
+["1","Converts","Members of the oppressor class who join the oppressed but bring along distrust of the people's ability to think.","“They talk about the people, but they do not trust them.”","p. 60"],
+["1","Conscientização","Critical consciousness: perceiving social contradictions and acting against them. People reach it themselves through reflection and action, not through propaganda.","“…not a gift bestowed by the revolutionary leadership, but the result of their own conscientização.”","p. 67"],
+["1","Co-intentional education","Teachers and students are both Subjects, jointly intent on unveiling and re-creating knowledge of reality.","“…not pseudo-participation, but committed involvement.”","p. 69"],
+["2","Narration sickness","Education where a narrating teacher talks about reality as static and the students are patient, listening objects.","“Education is suffering from narration sickness.”","p. 71"],
+["2","Banking concept","Education as depositing: the teacher fills students, who are treated as empty containers, with information to receive, memorize and repeat.","“…the students are the depositories and the teacher is the depositor.”","p. 72"],
+["2","Teacher–student contradiction","Banking treats teacher and student as opposites, one who knows and one who doesn't. Liberating education reconciles them so both teach and learn.","“…teacher-student with students-teachers.”","p. 80"],
+["2","Problem-posing education","Education that poses people's relation to the world as a problem to investigate together through dialogue, and so unveils reality.","“…acts of cognition, not transferrals of information.”","p. 79"],
+["2","Cognizable object","The thing being studied. In problem-posing it sits between teacher and students instead of being the teacher's property.","“…intermediates the cognitive actors.”","p. 79"],
+["2","Intentionality of consciousness","Consciousness is always consciousness of something, directed at the world, not an empty container that receives it.","“…consciousness as consciousness intent upon the world.”","p. 79"],
+["2","Necrophily vs. biophily","Fromm's terms: love of death and control vs. love of life and growth. Banking education is necrophilic.","“He loves control, and in the act of controlling he kills life.”","p. 77"],
+["2","Doxa vs. logos","Doxa is mere opinion; logos is true knowledge. Problem-posing creates the conditions for moving from doxa to logos.","“…knowledge at the level of the doxa is superseded by true knowledge, at the level of the logos.”","p. 81"],
+["2","Beings for themselves","The oppressed aren't “marginals” outside society. They're inside a structure that made them beings for others. Transform the structure; don't integrate them into it.","“…transform that structure so that they can become ‘beings for themselves.’”","p. 74"],
+["2","Unfinished beings","Humans know they're incomplete, and that awareness is the root of education as an ongoing activity.","“…people know themselves to be unfinished.”","p. 84"],
+["3","The true word","A word joining reflection and action. Speaking a true word transforms the world.","“There is no true word that is not at the same time a praxis.”","Ch. 3"],
+["3","Verbalism vs. activism","Verbalism: word without action, idle “blah.” Activism: action without reflection, action for action's sake.","“Sacrifice of action = verbalism. Sacrifice of reflection = activism.”","Ch. 3, n. 1"],
+["3","Dialogue","An encounter between people, mediated by the world, to name the world. Not depositing ideas, swapping them, or arguing to win.","“Dialogue is thus an existential necessity.”","Ch. 3"],
+["3","Conditions of dialogue","Love, humility, faith in people, hope and critical thinking. Trust is the result of dialogue, not a precondition.","“…faith in humankind is an a priori requirement for dialogue, trust is established by dialogue.”","Ch. 3"],
+["3","Naive vs. critical thinking","Naive thinking adapts to a “normalized today.” Critical thinking sees reality as a process to transform.","“…perceives reality as process, as transformation, rather than as a static entity.”","Ch. 3"],
+["3","Generative theme","A theme found in the human–world relationship that can unfold into many more themes and tasks. Freire's fundamental theme of the epoch is domination and liberation.","“…they contain the possibility of unfolding into again as many themes.”","Ch. 3, n. 19"],
+["3","Thematic universe","The complex of interacting themes of an epoch: ideas, hopes, doubts, values and challenges in tension with their opposites.","“The complex of interacting themes of an epoch constitutes its ‘thematic universe.’”","Ch. 3"],
+["3","Limit-situation","A barrier that is historical, not fixed. Whether it breeds hopelessness depends on how it's perceived.","“…the real boundaries where all possibilities begin.”","Ch. 3, n. 15"],
+["3","Limit-acts","Actions aimed at negating and overcoming the “given” instead of passively accepting it.","“…directed at negating and overcoming, rather than passively accepting, the ‘given.’”","Ch. 3"],
+["3","Untested feasibility","The possibility that lies beyond a limit-situation and hasn't been tried yet. Reached through testing action.","“…lies an untested feasibility.”","Ch. 3"],
+["3","Codification / decoding","A codification is a picture or scene of a familiar existential situation. Decoding is the group's critical analysis of it, moving from part to whole and back.","“Codifications are not slogans; they are cognizable objects.”","Ch. 3, n. 21"],
+["3","Thematic fan","Codifications should be neither too explicit (propaganda) nor too puzzling, so that they open out toward other themes.","“…the codifications should open up in the direction of other themes.”","Ch. 3"],
+["3","Real vs. potential consciousness","Goldmann's terms. Real consciousness can't yet see the untested feasibility; potential consciousness can, through testing action.","“…as potential consciousness supersedes real consciousness.”","Ch. 3"],
+["3","Theme of silence","When a group expresses no themes, that silence is itself a dramatic theme: muteness in the face of overwhelming limit-situations.","“…suggesting a very dramatic theme: the theme of silence.”","Ch. 3"],
+["3","Hinged themes","Themes the educators add that people didn't suggest, to link units or connect the program to people's worldview. Example: the anthropological concept of culture.","“…the teacher-students also have the right to participate by including themes not previously suggested.”","Ch. 3"],
+["3","Cultural invasion","An educational or political program that ignores the people's own view of the world, whatever its good intentions.","“Such a program constitutes cultural invasion, good intentions notwithstanding.”","Ch. 3"],
+["3","Beings-in-themselves vs. beings of praxis","Animals adapt to a ‘prop’ and are ahistorical. Humans separate from the world, reflect on it and transform it, creating culture and history.","“Only human beings are praxis.”","Ch. 3"]
+].map(([ch,t,d,q,p],i)=>({id:i,ch,t,d,q,p}));
+
+const CATS=["Banking","Problem-posing","False generosity","Cultural invasion","Verbalism","Activism","Horizontal violence","Sub-oppressor","Fatalism"];
+const SCEN=[
+["A professor posts 40 slides, says “everything on these is on the exam,” and skips questions to save time.","Banking","Students receive, file and store deposits. The teacher chooses the content and the students adapt to it (p. 73, items h and d)."],
+["A nonprofit writes a financial-literacy course at headquarters and delivers it to a neighbourhood without ever asking residents what money problems they actually face.","Cultural invasion","Program content designed top-down, ignoring people's own view of their world: “cultural invasion, good intentions notwithstanding” (Ch. 3)."],
+["A company hands out holiday turkeys to warehouse staff and publicizes it, while lobbying against raising their wages.","False generosity","The giving depends on the conditions it claims to ease. The unjust order is “the permanent fount of this generosity” (p. 44)."],
+["On a Canvas forum, three replies to the host's post say only “Great post, I agree!”","Verbalism","Words with no reflective work and no action: “blah.” The syllabus says it too: an empty “I agree” gives your host nothing to work with."],
+["A campus group holds a protest every Friday but never stops to ask whether the protests are changing anything.","Activism","Action without reflection, “action for action's sake,” negates true praxis (Ch. 3)."],
+["A TA shows a photo of a dining hall closed at 8pm and asks: “What do you see? Why is it like this? Who decided?” Next week's session is built from what students raise.","Problem-posing","A familiar situation coded as an image, decoded by the group, then turned into program content. That's codification and thematic investigation in miniature (Ch. 3)."],
+["Underpaid shift workers, angry at management, mock each other and report each other over tiny things.","Horizontal violence","The oppressed strike out “at their own comrades for the pettiest reasons” (p. 62)."],
+["A newly promoted shift lead becomes harsher with former coworkers than the manager ever was.","Sub-oppressor","Freire's overseer example: “more of a tyrant towards his former comrades than the owner himself,” because the oppressive context hasn't changed (p. 46)."],
+["A first-gen student says, “People like me just aren't philosophy people,” and stops speaking in class.","Fatalism","They've accepted a limit as fixed and absorbed others' judgment. Freire: this comes from the situation, not anyone's nature (pp. 61, 63)."],
+["An ESL teacher asks students to bring in words from their jobs and builds reading lessons around them.","Problem-posing","Starting from people's own “generative words” and themes instead of a pre-made program (Ch. 3)."],
+["Volunteer tutors say, “These kids can't think for themselves, so we'll just give them the answers.”","Banking","Projecting “absolute ignorance onto others… negates education and knowledge as processes of inquiry” (p. 72)."],
+["A city redesigns a park after consulting only planners; residents who use it daily first hear about it from a sign.","Cultural invasion","Planning “according to their own personal views of reality,” treating people only as objects of the action (Ch. 3)."]
+];
+
+const AMMO=[
+["Chapter 1","Oppression dehumanizes everyone. Only the oppressed, through praxis and dialogue, can free both sides.",[
+ ["Liberation must free both sides","“to liberate themselves and their oppressors as well.”","p. 44"],
+ ["Oppression is already violence","“Any situation in which ‘A’ objectively exploits ‘B’… is one of oppression. Such a situation in itself constitutes violence.”","p. 55"],
+ ["Reversing roles isn't liberation","“…they will not achieve their goal by merely reversing the terms of the contradiction.”","p. 56"],
+ ["Solidarity is radical","“Solidarity requires that one enter into the situation of those with whom one is solidary.”","p. 49"],
+ ["Words without deeds","“To affirm that men and women are persons… and yet to do nothing tangible… is a farce.”","p. 50"],
+ ["Trust over favours","“A real humanist can be identified more by his trust in the people… than by a thousand actions in their favor.”","p. 60"],
+ ["Not by others, not alone","“…while no one liberates himself by his own efforts alone, neither is he liberated by others.”","p. 66"],
+ ["Propaganda can't liberate","“…to substitute monologue, slogans, and communiqués for dialogue is to attempt to liberate the oppressed with the instruments of domestication.”","p. 65"]]],
+["Chapter 2","Banking education mirrors oppression. Problem-posing education resolves the teacher–student contradiction through dialogue.",[
+ ["The banking image","“Education thus becomes an act of depositing, in which the students are the depositories and the teacher is the depositor.”","p. 72"],
+ ["Knowledge as inquiry","“Knowledge emerges only through invention and re-invention, through the restless, impatient, continuing, hopeful inquiry.”","p. 72"],
+ ["Whose interest it serves","“…changing the consciousness of the oppressed, not the situation which oppresses them.”","p. 74"],
+ ["Good intentions aren't enough","“…innumerable well-intentioned bank-clerk teachers who do not realize that they are serving only to dehumanize.”","p. 75"],
+ ["Everyone teaches","“People teach each other, mediated by the world.”","p. 80"],
+ ["Blocking inquiry is violence","“Any situation in which some individuals prevent others from engaging in the process of inquiry is one of violence.”","p. 85"],
+ ["Dialogical from the start","“They must be revolutionary—that is to say, dialogical—from the outset.”","p. 86"]]],
+["Chapter 3","Dialogue is the true word in action. Its content comes from people's own generative themes, investigated with them.",[
+ ["The true word","“There is no true word that is not at the same time a praxis. Thus, to speak a true word is to transform the world.”","Opening"],
+ ["No one names alone","“…no one can say a true word alone—nor can she say it for another.”","Opening"],
+ ["Humility","“At the point of encounter there are neither utter ignoramuses nor perfect sages.”","Conditions of dialogue"],
+ ["Hope isn't waiting","“Hope, however, does not consist in crossing one's arms and waiting.”","Conditions of dialogue"],
+ ["With, not for or about","“Authentic education is not carried on by ‘A’ for ‘B’ or by ‘A’ about ‘B,’ but rather by ‘A’ with ‘B.’”","Program content"],
+ ["Perception matters","“…it is not the limit-situations in and of themselves which create a climate of hopelessness, but rather how they are perceived.”","Limit-situations"],
+ ["Don't think for others","“I cannot think for others or without others, nor can others think for me.”","Thematic investigation"],
+ ["Back to the people, as problems","“The thematics which have come from the people return to them—not as contents to be deposited, but as problems to be solved.”","Program content"]]]
+];
+
+const K="freire-trainer-v1";
+let S={boxes:{},best:0,spot:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCD";
+function stats(){
+  $("#stBest").textContent=S.best;
+  const m=CARDS.filter(c=>(S.boxes[c.id]||0)>=2).length;
+  $("#stMaster").textContent=Math.round(100*m/CARDS.length)+"%";
+  $("#stSpot").textContent=S.spot;
+}
+
+/* tabs */
+const TABS=["gauntlet","drill","spot","ammo"];
+function show(t){
+  if(!TABS.includes(t))t="gauntlet";
+  TABS.forEach(x=>{$("#"+x).hidden=x!==t});
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* gauntlet */
+const ROUND=6;let G;
+function newRound(){G={order:shuffle(OBJ.map((_,i)=>i)).slice(0,ROUND),i:0,cred:40,res:[],done:false,opts:null};renderG()}
+function renderG(){
+  $("#gCred").textContent=G.cred;$("#gMeter").style.width=G.cred+"%";
+  $("#gRound").textContent=G.i<ROUND?`Objection ${G.i+1} of ${ROUND}`:"Round complete";
+  $("#gDots").innerHTML=Array.from({length:ROUND},(_,k)=>`<i class="${G.res[k]===true?"ok":G.res[k]===false?"no":k===G.i?"now":""}"></i>`).join("");
+  const box=$("#gCard");
+  if(G.i>=ROUND){
+    const miss=G.order.filter((_,k)=>G.res[k]===false).map(k=>OBJ[k]);
+    if(G.cred>S.best){S.best=G.cred;save()}stats();
+    box.innerHTML=`<h2 style="font:800 30px/1.1 Archivo,sans-serif;margin:0 0 8px">Q&amp;A over: credibility ${G.cred}/100</h2>
+    <p>${G.cred>=90?"You'd field this room comfortably.":G.cred>=65?"Solid. A couple of answers would get picked apart.":"Several of these would sink the Q&A. Review the misses below, then run it again."}</p>
+    ${miss.length?`<h3 style="margin:18px 0 6px">Re-read before Tuesday</h3><ul class="sum">${miss.map(o=>`<li><b>${o.ch}</b>: ${o.q}<br><span class="small">${o.cite}</span></li>`).join("")}</ul>`:"<p><b>No misses.</b> Try the term drill to make the vocabulary automatic.</p>"}
+    <div class="row"><button class="btn" id="gAgain">New round of 6</button></div>`;
+    $("#gAgain").onclick=newRound;return;
+  }
+  const o=OBJ[G.order[G.i]];
+  G.opts=shuffle([{t:o.b,ok:true},...o.bad.map(([t,w])=>({t,w}))]);G.done=false;
+  box.innerHTML=`<div class="peer"><div class="av" style="background:${o.c}">${o.who[0]}</div><div><b>${o.who}</b><span>${o.role} · raises a hand after your 5-minute synthesis</span></div><span class="tag" style="margin-left:auto">${o.ch}</span></div>
+  <p class="obj">${o.q}</p>
+  <div class="opts">${G.opts.map((p,k)=>`<button class="opt" data-k="${k}"><span class="k">${L[k]}</span><span>${p.t}</span></button>`).join("")}</div>
+  <div id="gFb"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickG(+b.dataset.k));
+}
+function pickG(k){
+  if(G.done)return;G.done=true;
+  const o=OBJ[G.order[G.i]],p=G.opts[k];
+  G.res[G.i]=!!p.ok;G.cred=Math.max(0,Math.min(100,G.cred+(p.ok?10:-8)));
+  document.querySelectorAll("#gCard .opt").forEach((b,j)=>{b.disabled=true;b.classList.add(G.opts[j].ok?"right":j===k?"wrong":"dim")});
+  $("#gFb").innerHTML=`<div class="fb ${p.ok?"ok":"no"}"><h3>${p.ok?"That holds up.":"That gets picked apart."}</h3>
+  ${p.ok?"":`<p>${p.w}</p>`}
+  <p><span class="lab">Why the strongest answer holds up:</span> ${o.best}</p>
+  <p><span class="lab">The move:</span> ${o.move}</p>
+  <p><span class="lab">Cite:</span> ${o.cite}</p>
+  <p class="lab" style="margin-bottom:4px">Say it in about 20 seconds:</p><p class="say">${o.say}</p>
+  <div class="row"><button class="btn" id="gNext">${G.i+1<ROUND?"Next objection":"See results"}</button></div></div>`;
+  $("#gNext").onclick=()=>{G.i++;renderG();$("#gCard").scrollIntoView({block:"nearest"})};
+  $("#gNext").focus({preventScroll:true});
+  renderMeterOnly();
+}
+function renderMeterOnly(){
+  $("#gCred").textContent=G.cred;$("#gMeter").style.width=G.cred+"%";
+  $("#gDots").innerHTML=Array.from({length:ROUND},(_,k)=>`<i class="${G.res[k]===true?"ok":G.res[k]===false?"no":k===G.i?"now":""}"></i>`).join("");
+}
+
+/* drill */
+const D={ch:"all",mode:"flip",cur:null,flipped:false,last:null,ans:false};
+function pool(){return CARDS.filter(c=>D.ch==="all"||c.ch===D.ch)}
+function nextCard(){
+  const p=pool();const min=Math.min(...p.map(c=>S.boxes[c.id]||0));
+  let cand=p.filter(c=>(S.boxes[c.id]||0)===min&&c.id!==D.last);
+  if(!cand.length)cand=p.filter(c=>c.id!==D.last);if(!cand.length)cand=p;
+  D.cur=cand[Math.floor(Math.random()*cand.length)];D.last=D.cur.id;D.flipped=false;D.ans=false;D.opts=null;renderD();
+}
+function chips(){
+  $("#dCh").innerHTML=[["all","All chapters"],["1","Ch. 1"],["2","Ch. 2"],["3","Ch. 3"]].map(([v,l])=>`<button class="chip" aria-pressed="${D.ch===v}" data-v="${v}">${l}</button>`).join("");
+  $("#dMode").innerHTML=[["flip","Flip cards"],["quiz","Quiz"]].map(([v,l])=>`<button class="chip" aria-pressed="${D.mode===v}" data-m="${v}">${l}</button>`).join("");
+  document.querySelectorAll("#dCh .chip").forEach(b=>b.onclick=()=>{D.ch=b.dataset.v;chips();nextCard()});
+  document.querySelectorAll("#dMode .chip").forEach(b=>b.onclick=()=>{D.mode=b.dataset.m;chips();nextCard()});
+}
+function grade(ok){const id=D.cur.id;S.boxes[id]=ok?Math.min(3,(S.boxes[id]||0)+1):0;save();bars();stats()}
+function renderD(){
+  const c=D.cur,box=$("#dCard");
+  if(D.mode==="flip"){
+    box.innerHTML=`<div class="card flash" id="dFlip" tabindex="0" role="button" aria-label="Flip card"><span class="tag pg">Ch. ${c.ch} · ${c.p}</span><div>
+      <div class="term">${c.t}</div>
+      ${D.flipped?`<p class="def">${c.d}</p><blockquote>${c.q}</blockquote>`:`<p class="hint">Say the definition out loud, then tap or press Space to check.</p>`}
+    </div></div>
+    ${D.flipped?`<div class="row"><button class="btn ghost" id="dAgain">Missed it</button><button class="btn" id="dGot">Got it</button></div>`:""}`;
+    const f=$("#dFlip");f.onclick=()=>{if(!D.flipped){D.flipped=true;renderD()}};
+    if(D.flipped){$("#dAgain").onclick=()=>{grade(false);nextCard()};$("#dGot").onclick=()=>{grade(true);nextCard()}}
+  }else{
+    if(!D.opts){const others=shuffle(pool().filter(x=>x.id!==c.id));const src=others.length>=3?others:shuffle(CARDS.filter(x=>x.id!==c.id));D.opts=shuffle([c,...src.slice(0,3)])}
+    box.innerHTML=`<div class="card"><span class="tag">Ch. ${c.ch} · ${c.p}</span><p class="obj" style="border-color:var(--yel);margin-top:14px">${c.d}</p>
+      <div class="opts">${D.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${L[k]}</span><span><b>${o.t}</b></span></button>`).join("")}</div><div id="dFb"></div></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickD(+b.dataset.k));
+  }
+}
+function pickD(k){
+  if(D.ans)return;D.ans=true;const ok=D.opts[k].id===D.cur.id;grade(ok);
+  document.querySelectorAll("#dCard .opt").forEach((b,j)=>{b.disabled=true;b.classList.add(D.opts[j].id===D.cur.id?"right":j===k?"wrong":"dim")});
+  $("#dFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h3>${ok?"Correct.":"Not quite. It's "+D.cur.t+"."}</h3><p class="say">${D.cur.q}</p><div class="row"><button class="btn" id="dNext">Next term</button></div></div>`;
+  $("#dNext").onclick=nextCard;$("#dNext").focus({preventScroll:true});
+}
+function bars(){
+  $("#dBars").innerHTML=["1","2","3"].map(ch=>{const cs=CARDS.filter(c=>c.ch===ch);const m=cs.filter(c=>(S.boxes[c.id]||0)>=2).length;const pc=Math.round(100*m/cs.length);
+    return `<div class="bar"><span>Chapter ${ch}</span><div class="meter"><i style="width:${pc}%"></i></div><span>${m}/${cs.length}</span></div>`}).join("");
+}
+$("#dReset").onclick=function(){if(this.dataset.c){S.boxes={};save();bars();stats();nextCard();this.textContent="Reset progress";delete this.dataset.c}else{this.dataset.c=1;this.textContent="Tap again to confirm"}};
+
+/* spot */
+let SP;
+function newSpot(){SP={order:shuffle(SCEN.map((_,i)=>i)),i:0,right:0,res:[],done:false};renderS()}
+function renderS(){
+  const n=SP.order.length;
+  $("#sScore").textContent=`${SP.right} / ${SP.res.length}`;
+  $("#sDots").innerHTML=SP.order.map((_,k)=>`<i class="${SP.res[k]===true?"ok":SP.res[k]===false?"no":k===SP.i?"now":""}"></i>`).join("");
+  const box=$("#sCard");
+  if(SP.i>=n){box.innerHTML=`<h2 style="font:800 30px/1.1 Archivo,sans-serif;margin:0 0 8px">${SP.right} of ${n} spotted</h2><p>Pick two of these and keep them as stories to bring into Tuesday's discussion. The syllabus rewards connecting the text to personal experience.</p><div class="row"><button class="btn" id="sAgain">Shuffle and replay</button></div>`;$("#sAgain").onclick=newSpot;return}
+  const [txt,ans]=SCEN[SP.order[SP.i]];
+  SP.opts=shuffle([ans,...shuffle(CATS.filter(c=>c!==ans)).slice(0,3)]);SP.done=false;
+  box.innerHTML=`<span class="tag">Scenario ${SP.i+1} of ${n}</span><p class="scen" style="margin-top:14px">${txt}</p><p class="small" style="margin-top:-8px">Which of Freire's ideas is this?</p>
+  <div class="opts">${SP.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${L[k]}</span><span><b>${o}</b></span></button>`).join("")}</div><div id="sFb"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickS(+b.dataset.k));
+}
+function pickS(k){
+  if(SP.done)return;SP.done=true;const [,ans,why]=SCEN[SP.order[SP.i]];const ok=SP.opts[k]===ans;
+  SP.res[SP.i]=ok;if(ok){SP.right++;S.spot++;save();stats()}
+  document.querySelectorAll("#sCard .opt").forEach((b,j)=>{b.disabled=true;b.classList.add(SP.opts[j]===ans?"right":j===k?"wrong":"dim")});
+  $("#sFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h3>${ok?"Spotted.":"It's "+ans+"."}</h3><p>${why}</p><div class="row"><button class="btn" id="sNext">Next scenario</button></div></div>`;
+  $("#sNext").onclick=()=>{SP.i++;renderS()};$("#sNext").focus({preventScroll:true});
+  $("#sScore").textContent=`${SP.right} / ${SP.res.length}`;
+}
+
+/* ammo */
+$("#aGrid").innerHTML=AMMO.map(([h,arc,qs])=>`<div class="card"><h3>${h}</h3><p class="arc">${arc}</p>${qs.map(([c,q,p])=>`<div class="q"><b>${c}</b><i>${q}</i><span class="tag">${p}</span></div>`).join("")}</div>`).join("");
+
+/* keys */
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  const vis=TABS.find(t=>!$("#"+t).hidden);const n="1234".indexOf(e.key);
+  const scope={gauntlet:"#gCard",drill:"#dCard",spot:"#sCard"}[vis];if(!scope)return;
+  if(n>=0){const b=document.querySelectorAll(scope+" .opt")[n];if(b&&!b.disabled){e.preventDefault();b.click()}}
+  if(e.key===" "&&vis==="drill"&&D.mode==="flip"&&!D.flipped){e.preventDefault();D.flipped=true;renderD()}
+});
+
+chips();bars();stats();newRound();nextCard();newSpot();show(location.hash.slice(1));
+}
+</script>
