@@ -106,6 +106,40 @@ main{padding-block:28px 64px}
 .small{font-size:14px;color:var(--soft)}
 .sum li{margin:8px 0}
 kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:18px;padding:clamp(20px,3vw,34px)}
+.qlab{display:block;font-weight:700;font-size:14px;color:var(--soft);margin:0 0 8px}
+.qtext{font:600 clamp(19px,2.2vw,25px)/1.35 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 22px;max-width:62ch}
+.thesis{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.thesis p{margin:0;font-size:18px;font-weight:700;line-height:1.45}
+.h2b{font:800 clamp(22px,2.6vw,28px)/1.15 Archivo,sans-serif;letter-spacing:-.015em;margin:0 0 16px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.circle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.circle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.tri,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.circle{grid-template-columns:minmax(0,1fr)}}
+.tri h3,.circle h3{font:800 19px/1.2 Archivo,sans-serif;margin:0 0 8px}
+.tri p,.circle p,.two p{margin:0 0 10px;font-size:16px}
+.bridge{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:var(--goodbg);font-size:16px}
+.acts{display:grid;border-top:1px solid var(--line)}
+.act{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.act b{font:800 18px/1.25 Archivo,sans-serif}
+.act p{margin:0;font-size:16px}
+@media(max-width:700px){.act{grid-template-columns:minmax(0,1fr)}}
+.who{display:block;margin-top:6px;color:var(--soft);font-style:italic}
+.opp{border-top:4px solid var(--coral)}
+.tests{margin:0 0 12px;padding-left:20px;font-size:16px}
+.tests li{margin:4px 0}
+.use{font-weight:700;font-size:15px!important;color:var(--good)}
+.fix{margin:0;padding-left:20px;font-size:16px}
+.fix li{margin:0 0 12px}
+.plan{display:grid;border-left:3px solid var(--yel);margin-left:6px}
+.plan div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:16px;padding:10px 0 10px 18px}
+.plan time{font:800 22px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.plan p{margin:0;font-size:16px}
+body.rh .rv{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .25s}
+body.rh .rv.shown{filter:none;cursor:auto}
+.setchips{margin:14px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -121,7 +155,7 @@ kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-rad
     <div class="top">
       <div>
         <h1>Freire Pushback Trainer</h1>
-        <p class="sub"><i>Pedagogy of the Oppressed</i>, chapters 1–3. Practise answering the questions peers will throw at your synthesis, then drill the terms you need to answer them.</p>
+        <p class="sub">Built around RG Question 5 in <i>Pedagogy of the Oppressed</i>, chapters 1–3: why you can't name the world for someone else, and whether dialogue really fixes that. Map the answer, then practise defending it.</p>
       </div>
       <div class="stats">
         <div class="stat"><b id="stBest">0</b><span>Best Q&amp;A score</span></div>
@@ -130,6 +164,7 @@ kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-rad
       </div>
     </div>
     <nav role="tablist">
+      <button role="tab" data-tab="q5">Question 5</button>
       <button role="tab" data-tab="gauntlet">Q&amp;A gauntlet</button>
       <button role="tab" data-tab="drill">Term drill</button>
       <button role="tab" data-tab="spot">Spot the pedagogy</button>
@@ -140,7 +175,91 @@ kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-rad
 
 <main class="pad">
   <div class="wrap">
-    <section id="gauntlet" class="grid">
+    <section id="q5">
+      <div class="qcard">
+        <p class="qlab">RG Question 5, the question your synthesis answers</p>
+        <p class="qtext">Freire's ultimate answer to the banking model is dialogue. But he also says you cannot name the world for another, and you cannot hand people the knowledge they need of their own situation. Why not? What can an educator or ally actually do, when handing it over isn't an option? Does dialogue really solve this, or just give the problem a fancy name? Take a side.</p>
+        <div class="thesis"><span class="qlab">Your side, in one sentence</span><p class="rv">Dialogue really does solve it, but only in Freire's demanding sense: an educator who investigates with people, poses their own situation back as a problem, challenges them and is changed in return. The cheap version, questions with the answer already decided, really is banking with a fancy name, and Freire says so himself.</p></div>
+        <div class="row"><button class="btn ghost" id="rehearse" aria-pressed="false">Rehearse: hide the answers</button><span class="small" id="rhint">Hide every answer, say it out loud, then tap to check.</span></div>
+      </div>
+
+      <div class="sec">
+        <h2 class="h2b">Why you can't name the world for someone else</h2>
+        <div class="tri">
+          <div class="card"><h3>Knowledge of your situation doesn't transfer</h3><p class="rv">Consciousness is “intent upon the world,” not an “empty vessel to be filled” (p. 79). Knowledge “emerges only through invention and re-invention” (p. 72). A truth you're handed stays someone else's opinion, doxa, until you work it out yourself.</p></div>
+          <div class="card"><h3>Conviction has to be reached as a Subject</h3><p class="rv">The conviction that one's situation must change “cannot be packaged and sold; it is reached, rather, by means of a totality of reflection and action” (p. 67). Liberating people without their reflective participation treats them “as objects which must be saved from a burning building” (p. 65).</p></div>
+          <div class="card"><h3>Naming it for them is itself domination</h3><p class="rv">“No one can say a true word alone—nor can she say it for another, in a prescriptive act which robs others of their words” (Ch. 3, opening). Even when the educator is right, their early grasp of the contradictions “is still their own, not that of the people” (Ch. 3).</p></div>
+        </div>
+        <p class="bridge rv"><b>Bridge to part two:</b> “While no one liberates himself by his own efforts alone, neither is he liberated by others” (p. 66). Handing it over fails, and so does leaving people alone. Dialogue is Freire's third option.</p>
+      </div>
+
+      <div class="sec">
+        <h2 class="h2b">What an educator or ally can actually do</h2>
+        <div class="acts">
+          <div class="act"><b>Investigate with them, not about them</b><p class="rv">Treat people as co-investigators of their own themes. Education is done “by ‘A’ with ‘B,’ mediated by the world,” not “for” or “about” them (Ch. 3). <span class="who">Maryann's idea fits here: students name injustices they've seen, and the course is built from them.</span></p></div>
+          <div class="act"><b>Re-present their world as a problem</b><p class="rv">Code a familiar situation as a picture, scene or story, and let the group decode it. Their themes “return to them—not as contents to be deposited, but as problems to be solved” (Ch. 3).</p></div>
+          <div class="act"><b>Challenge, and bring your own view</b><p class="rv">The coordinator “must not only listen to the individuals but must challenge them, posing as problems both the codified existential situation and their own answers” (Ch. 3). The educator talks “with the people about their view and ours” (Ch. 3), so they aren't silent and don't impose.</p></div>
+          <div class="act"><b>Connect felt needs to their causes</b><p class="rv">Bode's essential and auxiliary codifications helped peasants “perceive the causes of their needs” (Ch. 3). In the tenement codification, the men linked low wages, exploitation and drinking themselves. <span class="who">This is your “fact → experience → cause” point.</span></p></div>
+          <div class="act"><b>Trust them, and act together</b><p class="rv">Faith in people comes before dialogue, and trust comes out of it, as long as the educator's words match their actions (Ch. 3). True reflection “leads to action” (p. 66), and testing action is how people reach the untested feasibility (Ch. 3).</p></div>
+        </div>
+      </div>
+
+      <div class="sec two">
+        <div class="card"><h2>Why it's not just a fancy name</h2>
+          <p class="rv">Freire's dialogue comes with conditions you can check. If any one fails, by Freire's own standard it is banking:</p>
+          <ul class="tests rv">
+            <li>Does the content come from <i>their</i> themes?</li>
+            <li>Is the codification open to more than one reading, “neither overly explicit nor overly enigmatic”?</li>
+            <li>Does the educator change? She “re-considers her earlier considerations as the students express their own” (p. 81).</li>
+            <li>Does it lead to action, or stay “blah”?</li>
+          </ul>
+          <p class="rv"><b>Evidence that it works:</b> the peasant who reasons his way to “without man there is no world” (p. 82); the tenement residents, who said what they really felt, which a questionnaire would have missed (Ch. 3); and the peasant leader's “We were exploited!” (p. 64).</p>
+        </div>
+        <div class="card opp"><h2>The other side's best case, and your reply</h2>
+          <p class="rv"><b>Their case:</b> the educator still picks the codifications, adds “hinged themes,” runs the circle and, in a classroom, gives the grades. Leading questions can smuggle in a conclusion that was decided in advance <span class="who">(Justice)</span>, and a teacher's opinions can penalize unpopular views <span class="who">(Logan)</span>.</p>
+          <p class="rv"><b>Your reply:</b> concede that the educator shapes the frame. Freire says so: “the teacher-students also have the right to participate by including themes not previously suggested” (Ch. 3). The line he draws is between <i>posing</i> a problem and <i>imposing</i> a conclusion. Codifications that are too explicit “degenerate into mere propaganda,” and people check the team's analysis themselves (Ch. 3, n. 32).</p>
+          <p class="rv"><b>Honest concession:</b> dialogue doesn't guarantee an outcome. If trust fails, “it will be seen that the preconditions were lacking” (Ch. 3). Dialogue is demanding, not magic, and that's exactly why it's more than a name.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 class="h2b">What your circle added, and where it goes in your synthesis</h2>
+        <div class="circle">
+          <div class="card"><h3>Maryann</h3><p>Teachers learn too, and students help create knowledge (p. 80). Course design built from injustices students have seen.</p><p class="use">Use it as the example for “investigate with them.”</p></div>
+          <div class="card"><h3>Justice</h3><p>Dialogue lets people challenge ideas. But questions with the answer already in mind become disguised banking. Example: his physics class, where the professor asks groups why they chose their approach.</p><p class="use">Use it to set up the “fancy name” objection and Freire's propaganda test.</p></div>
+          <div class="card"><h3>Logan</h3><p>Fixed facts may need a middle ground. Students who don't care can coast. A teacher's bias can punish unpopular opinions.</p><p class="use">Use it as the strongest objection. Answer with p. 71 (four times four) and “authority on the side of freedom” (p. 80).</p></div>
+          <div class="card"><h3>You</h3><p>The peasant on p. 82. Fact → experience → cause, through the drunkard codification. Open question: does problem-posing work when the answer is fixed?</p><p class="use">Close your presentation by answering your own open question.</p></div>
+        </div>
+      </div>
+
+      <div class="sec two">
+        <div class="card"><h2>Tighten these before Tuesday</h2>
+          <ul class="fix">
+            <li><b>“Freire says there needs to be a complete overhaul of the education system (79).”</b> On p. 79 he says to reject the banking <i>concept</i> “in its entirety,” not to wait for a new system. He separates systematic education, which needs political power, from educational projects carried out with people now (p. 54), and says leaders must be “dialogical—from the outset” (p. 86). Someone will push on this, so reword it.</li>
+            <li><b>The peasant on p. 82.</b> Make it stronger: the educator didn't stay silent. He pushed back with a counter-question (“wouldn't all this be a world?”), and the peasant's answer went further than the prompt. That also answers Justice's worry about leading questions.</li>
+            <li><b>Chapter 3 citations.</b> “Ch. 3 pg. 15” refers to your PDF's page numbering, not the book's. In class, name the section instead (for example, “in the thematic investigation section”) so people can find it.</li>
+          </ul>
+        </div>
+        <div class="card"><h2>Answer to your open question: fixed answers</h2>
+          <p class="rv">The fact may be fixed, but understanding it isn't. Freire's complaint about banking is that students repeat “four times four is sixteen” “without perceiving what four times four really means” (p. 71). Problem-posing consists of “acts of cognition, not transferrals of information” (p. 79), and Justice's physics professor asking <i>why</i> a group chose its approach is exactly that.</p>
+          <p class="rv"><b>Concede:</b> Freire mostly writes about people coming to know their <i>social</i> situation, where nothing is fixed in advance. That's the setting Question 5 is about, and it's where dialogue matters most.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 class="h2b">Your 5-minute synthesis</h2>
+        <div class="plan">
+          <div><time>0:00</time><p><b>Thesis.</b> Dialogue solves it, but only the demanding kind. Say your side first.</p></div>
+          <div><time>0:40</time><p><b>Why not.</b> Three reasons: knowledge doesn't transfer (p. 72, 79), conviction can't be sold (p. 67), and naming for someone robs them of their word (Ch. 3). Bridge with p. 66.</p></div>
+          <div><time>1:50</time><p><b>What to do.</b> Investigate with them (Maryann), pose their world as a problem, challenge them, connect needs to causes (your drunkard point).</p></div>
+          <div><time>3:10</time><p><b>Fancy name?</b> Lay out Justice's and Logan's worries, then Freire's line between posing and imposing, then the honest concession.</p></div>
+          <div><time>4:20</time><p><b>Open the floor.</b> “Think of a teacher who helped you understand something without explaining it. What did they <i>not</i> do?”</p></div>
+        </div>
+        <div class="row"><button class="btn" data-go="gauntlet">Practise the Q&amp;A on Question 5</button></div>
+      </div>
+    </section>
+
+    <section id="gauntlet" class="grid" hidden>
       <div id="gCard" class="card"></div>
       <aside class="side">
         <div class="card">
@@ -148,6 +267,7 @@ kbd{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-rad
           <div class="mrow"><b id="gCred">40</b><span class="small" id="gRound">Objection 1 of 6</span></div>
           <div class="meter"><i id="gMeter" style="width:40%"></i></div>
           <div class="dots" id="gDots"></div>
+          <div class="chips setchips" id="gSet"></div>
         </div>
         <div class="card">
           <h2>Four moves that survive pushback</h2>
@@ -326,6 +446,91 @@ const SHORT=["No. He defines violence as the oppressive relationship itself, and
 "Freedom means ejecting the internalized oppressor and taking on responsibility. Conformity feels safer.",
 "Ch. 2's teacher–student contradiction mirrors Ch. 1's oppressor–oppressed one. Both are resolved by reconciling the poles."];
 OBJ.forEach((o,i)=>o.b=SHORT[i]);
+OBJ.forEach(o=>o.set="gen");
+const Q5=[
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Q5 · Ch. 1–3",q:"If the educator understands someone's situation better than they do, why not just tell them? Isn't withholding it worse?",
+ b:"Because a truth you're handed stays the teller's perception. Knowing your situation has to be reached as a Subject, through reflection and action.",
+ best:"Freire's point isn't that the educator is wrong. Even an accurate early grasp of the contradictions “is still their own, not that of the people” (Ch. 3). Conviction “cannot be packaged and sold; it is reached… by means of a totality of reflection and action” (p. 67). Telling people treats them “as objects which must be saved from a burning building” (p. 65). It isn't withholding either: the educator brings their view into dialogue, “their view and ours” (Ch. 3).",
+ bad:[["Because the educator might be wrong about it.","That's a modesty argument, not Freire's. His claim holds even when the educator is right."],
+      ["Because telling people things is disrespectful.","Too thin. Freire's reason is about how knowledge and conviction form, not manners."],
+      ["Freire says educators don't actually understand more.","He says investigators can grasp the contradictions early. They just can't deposit that grasp (Ch. 3)."]],
+ move:"Concede, then distinguish",cite:"“This conviction cannot be packaged and sold; it is reached, rather, by means of a totality of reflection and action.” (p. 67)",
+ say:"“Even if the educator's right, telling doesn't work. Freire says conviction ‘cannot be packaged and sold’ (p. 67). The educator's insight is still theirs, not the people's. So the educator brings their view into dialogue instead of depositing it.”"},
+{who:"Logan",role:"Circle member",c:"#d07a1f",ch:"Q5",q:"Doesn't dialogue just give the problem a fancy name? The educator still picks the codifications and adds the “hinged themes.”",
+ b:"Grant that the educator shapes the frame. The difference is posing a problem rather than imposing a conclusion, and Freire builds in checks for that.",
+ best:"Freire admits the educator contributes: “the teacher-students also have the right to participate by including themes not previously suggested” (Ch. 3). But codifications come from themes investigated with the people, must be “neither overly explicit nor overly enigmatic” or they “degenerate into mere propaganda,” and residents “rectify and/or ratify” the team's analysis (Ch. 3, n. 32). Shaping the question isn't the same as deciding the answer.",
+ bad:[["No, the educator contributes nothing in real dialogue.","False. Freire gives educators the right to add themes and to share “their view and ours” (Ch. 3)."],
+      ["Yes, honestly, it's mostly a relabelled lecture.","That gives up your side, and ignores Freire's own test for propaganda."],
+      ["The codifications are neutral, so there's no influence.","Freire never claims neutrality. The safeguard is openness and co-investigation."]],
+ move:"Concede, then distinguish",cite:"“Codifications are not slogans; they are cognizable objects, challenges towards which the critical reflection of the decoders should be directed.” (Ch. 3)",
+ say:"“Fair, the educator does shape the frame. Freire even says they have the right to add themes. But there's a real line between posing a problem and imposing an answer. If the codification only has one reading, Freire himself calls it propaganda.”"},
+{who:"Justice",role:"Circle member",c:"#2f6fd0",ch:"Q5",q:"If a teacher asks questions but already has the conclusion in mind, isn't that just the banking model in disguise?",
+ b:"Yes. Freire treats that as propaganda. Real problem-posing allows more than one reading, and the teacher's own view can change.",
+ best:"Agreeing here strengthens your side. Freire warns that codifications which are too explicit “degenerate into mere propaganda, with no real decoding to be done beyond stating the obviously predetermined content” (Ch. 3). The problem-posing teacher “re-considers her earlier considerations as the students express their own” (p. 81). So questions with the answer decided in advance fail Freire's test. That's a reason to take dialogue seriously, not to reject it.",
+ bad:[["No. Any teaching built on questions counts as problem-posing.","Freire's propaganda warning says otherwise. The format isn't the test."],
+      ["Teachers shouldn't hold any views at all.","Freire wants dialogue about “their view and ours” (Ch. 3), not a blank teacher."],
+      ["It's fine as long as students reach the right answer.","That's banking's logic: the right deposit, delivered politely."]],
+ move:"Concede, then distinguish",cite:"“…the problem-posing educator constantly re-forms his reflections in the reflection of the students.” (pp. 80–81)",
+ say:"“Justice is right, and so is Freire. A question with only one allowed answer is propaganda in Freire's terms. The test is whether the teacher can be moved. On p. 81 she ‘re-considers her earlier considerations.’ That's what separates dialogue from a fancy name.”"},
+{who:"Logan",role:"Circle member",c:"#d07a1f",ch:"Q5 · Ch. 2",q:"What about math or physics, where the answers are fixed? Doesn't dialogue fall apart there?",
+ b:"The fact is fixed, but understanding it isn't. Freire's target is repeating “four times four” without knowing what it means.",
+ best:"Freire's banking example is a fixed fact: “four times four is sixteen,” repeated “without perceiving what four times four really means” (p. 71). Problem-posing is “acts of cognition, not transferrals of information” (p. 79). Justice's physics professor asking groups why they chose their approach is exactly that. Concede: Freire's focus is people knowing their social situation, which is what Question 5 asks about.",
+ bad:[["Freire says even math answers should be debated until people agree.","He never says that. The object stays the same; what changes is the act of knowing it."],
+      ["You're right, problem-posing doesn't apply to the sciences.","Concedes too much. His own banking example is arithmetic."],
+      ["Freire agrees banking is fine for STEM subjects.","There's no textual support for that."]],
+ move:"Cite the page",cite:"“The student records, memorizes, and repeats these phrases without perceiving what four times four really means.” (p. 71)",
+ say:"“Funny enough, Freire's own banking example is arithmetic. The answer is fixed, but whether students understand it isn't. Justice's physics professor asking ‘why that approach?’ is problem-posing with a fixed answer.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Q5 · Ch. 2–3",q:"If you can't hand people knowledge, does the educator just stay quiet and wait for them to figure it out?",
+ b:"No. The educator investigates, codifies, challenges and shares their own view. Freire rejects depositing and waiting alike.",
+ best:"Freire says the humanist educator “cannot wait for this possibility to materialize” (p. 75). In the circles, the coordinator “must not only listen to the individuals but must challenge them, posing as problems both the codified existential situation and their own answers” (Ch. 3). And “no one liberates himself by his own efforts alone, neither is he liberated by others” (p. 66). Dialogue is the third option.",
+ bad:[["Yes. Any input from the educator would be banking.","Freire gives the coordinator an active, challenging role (Ch. 3)."],
+      ["The educator lectures first, then holds a discussion.","Splitting the educator into ‘cognitive’ and ‘narrative’ stages is the banking pattern (p. 80)."],
+      ["The educator steps back and lets peers teach each other.","Freire keeps the educator in the dialogue as teacher-student, not absent."]],
+ move:"Cite the page",cite:"“…while no one liberates himself by his own efforts alone, neither is he liberated by others.” (p. 66)",
+ say:"“Not at all. Freire says the educator ‘cannot wait’ (p. 75). They investigate, code people's situation as a problem, and challenge the answers. Handing it over fails and so does leaving people alone. Dialogue is the middle path.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Q5 · Ch. 1–2",q:"Your post says Freire calls for a complete overhaul of the education system first. So does a teacher have to wait for that?",
+ b:"No. Freire separates systematic education, which needs political power, from projects done with people now, and says to be dialogical from the outset.",
+ best:"Here's where to correct your own post. On p. 79 Freire says to reject the banking concept “in its entirety,” which is about the concept, not a precondition. He distinguishes “systematic education, which can only be changed by political power, and educational projects, which should be carried out with the oppressed” now (p. 54), and leaders “need not take full power before they can employ the method… They must be… dialogical—from the outset” (p. 86).",
+ bad:[["Yes, nothing changes until the whole system does.","Freire says the opposite (pp. 54, 86)."],
+      ["Freire never talks about education systems.","He does, on p. 54. That's exactly the distinction you need."],
+      ["Overhaul means replacing teachers with discussion leaders.","Not in the text."]],
+ move:"Concede, then distinguish",cite:"“…the revolutionary leaders need not take full power before they can employ the method.” (p. 86)",
+ say:"“Good catch, I'd sharpen that. Freire rejects the banking concept entirely, but he doesn't make a new system a precondition. He separates systematic education from projects you can do with people now (p. 54), and says be dialogical from the outset (p. 86).”"},
+{who:"Logan",role:"Circle member",c:"#d07a1f",ch:"Q5 · Ch. 3",q:"Dialogue rewards the people who want to learn. What about the ones who don't care? They just coast.",
+ b:"Freire starts from people's felt needs. When interest disappears, that's a sign the starting point is wrong, not the method.",
+ best:"In Ch. 3, Bode found peasants engaged “only when the codification related directly to their felt needs,” and any deviation “produced silence and indifference.” Freire treats silence itself as a theme: a group that expresses no themes is “suggesting a very dramatic theme: the theme of silence.” Concede: a graded class isn't a culture circle, so incentives differ. But banking doesn't fix apathy either. It just hides it.",
+ bad:[["Then bank them for now. Freire allows that as a temporary step.","He explicitly rejects banking “as an interim measure” (p. 86)."],
+      ["Freire says people who don't care can't be helped.","He has faith in people “even before he meets them” (Ch. 3)."],
+      ["Just grade participation harder.","That's control, and it doesn't touch the cause."]],
+ move:"Concede, then distinguish",cite:"“…the peasants became interested in the discussion only when the codification related directly to their felt needs.” (Ch. 3)",
+ say:"“Fair worry. Freire's answer is that indifference usually means we started from our agenda, not theirs. Bode saw interest vanish whenever the topic strayed from people's felt needs. Banking doesn't solve apathy. It just hides it behind memorization.”"},
+{who:"Logan",role:"Circle member",c:"#d07a1f",ch:"Q5 · Ch. 2–3",q:"In political discussions, teachers have opinions and students with unpopular views get graded worse. Doesn't dialogue make that worse?",
+ b:"That's authority used against freedom, which Freire names as the problem. Dialogue requires humility toward views that offend you.",
+ best:"Freire's banking list includes the teacher who “confuses the authority of knowledge with his or her own professional authority” (p. 73). In dialogue, “authority must be on the side of freedom, not against it” (p. 80). And: “How can I dialogue if I am closed to—and even offended by—the contribution of others?” (Ch. 3). So biased grading isn't dialogue going too far. It's dialogue failing its own conditions.",
+ bad:[["Teachers should never share their opinions.","Freire wants dialogue about “their view and ours” (Ch. 3)."],
+      ["Bias is unavoidable, so there's nothing to do about it.","Freire names humility as a condition you can actually check."],
+      ["Freire says unpopular views should be corrected.","Correcting views by authority is banking."]],
+ move:"Cite the page",cite:"“How can I dialogue if I am closed to—and even offended by—the contribution of others?” (Ch. 3)",
+ say:"“That's real, but it's what happens when dialogue fails, not what dialogue is. Freire says authority has to be on the side of freedom (p. 80), and asks how you can dialogue if you're offended by others' contributions. A teacher grading opinions has stopped doing dialogue.”"},
+{who:"Maryann",role:"Circle member",c:"#7a4fc0",ch:"Q5 · Ch. 1",q:"The question also says “ally.” What does an ally, someone who isn't a teacher, actually do?",
+ b:"Enter the situation, fight alongside them and trust their thinking, without paternalism, slogans or rescuing.",
+ best:"Solidarity “requires that one enter into the situation of those with whom one is solidary” and means “fighting at their side to transform the objective reality” (p. 49). The test is trust: “a real humanist can be identified more by his trust in the people… than by a thousand actions in their favor without that trust” (p. 60). Slogans and communiqués are “instruments of domestication” (p. 65).",
+ bad:[["Raise awareness by spreading the right message.","Slogans and communiqués are “instruments of domestication” (p. 65)."],
+      ["Donate and advocate on their behalf.","Giving without changing causes is false generosity (p. 44). Acting ‘on behalf of’ is naming for them."],
+      ["Allies should take the lead, since they have more power.","Converts who think they “must be the executors of the transformation” are the problem (p. 60)."]],
+ move:"Connect the chapters",cite:"“A real humanist can be identified more by his trust in the people, which engages him in their struggle, than by a thousand actions in their favor without that trust.” (p. 60)",
+ say:"“For an ally, Ch. 1 gives the answer: enter their situation and fight at their side (p. 49). The test is trust. Freire says trust beats a thousand favours. Spreading the right message is still naming the world for someone else.”"},
+{who:"Prof. Alvarez",role:"Instructor",c:"#1a2a22",ch:"Q5 · Ch. 2",q:"In your p. 82 example, didn't the educator steer the peasant with a counter-question? Isn't that leading?",
+ b:"The educator challenged him instead of supplying an answer, and the peasant's reply went further than the prompt. That's dialogue working.",
+ best:"The educator asked whether the earth with its trees, birds, rivers and stars would still be a world. That's a challenge, which is the coordinator's job: posing “as problems both the codified existential situation and their own answers” (Ch. 3). The peasant's answer, “There would be no one to say: ‘This is a world’,” wasn't in the prompt. He reasoned his way to Sartre's point himself (p. 82).",
+ bad:[["Yes, so the example doesn't really prove anything.","Gives away your best evidence. A challenge isn't a supplied answer."],
+      ["No, the educator said nothing at all.","Inaccurate. He did ask a counter-question (p. 82)."],
+      ["The peasant was just repeating something he'd been taught.","The text presents it as his own reasoning in the culture circle."]],
+ move:"Cite the page",cite:"“‘Oh no,’ the peasant replied emphatically. ‘There would be no one to say: This is a world.’” (p. 82)",
+ say:"“The educator pushed back, and that's the point. Freire wants coordinators to challenge, not just listen. But the peasant's answer, ‘there would be no one to say this is a world,’ wasn't in the question. He got there himself.”"}
+].map(o=>({...o,set:"q5"}));
+OBJ.push(...Q5);
+
 const CARDS=[
 ["1","Humanization","Our vocation: becoming more fully human as unfinished beings aware of being unfinished. Dehumanization is a distortion of it, not a destiny.","“…only the first is the people's vocation.”","p. 43"],
 ["1","Oppressor–oppressed contradiction","The dialectical conflict that dehumanizes both sides. It's resolved by a new person who is neither oppressor nor oppressed, not by swapping places.","“…no longer oppressor nor longer oppressed, but human in the process of achieving freedom.”","p. 49"],
@@ -433,9 +638,9 @@ function stats(){
 }
 
 /* tabs */
-const TABS=["gauntlet","drill","spot","ammo"];
+const TABS=["q5","gauntlet","drill","spot","ammo"];
 function show(t,user){
-  if(!TABS.includes(t))t="gauntlet";
+  if(!TABS.includes(t))t="q5";
   TABS.forEach(x=>{$("#"+x).hidden=x!==t});
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
   if(user&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);
@@ -445,7 +650,9 @@ addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* gauntlet */
 const ROUND=6;let G;
-function newRound(){G={order:shuffle(OBJ.map((_,i)=>i)).slice(0,ROUND),i:0,cred:40,res:[],done:false,opts:null};renderG()}
+let GSET="q5";
+function setChips(){$("#gSet").innerHTML=[["q5","Question 5 objections"],["all","All chapters"]].map(([v,l])=>`<button class="chip" aria-pressed="${GSET===v}" data-s="${v}">${l}</button>`).join("");document.querySelectorAll("#gSet .chip").forEach(b=>b.onclick=()=>{GSET=b.dataset.s;setChips();newRound()})}
+function newRound(){G={order:shuffle(OBJ.map((_,i)=>i).filter(i=>GSET==="all"||OBJ[i].set==="q5")).slice(0,ROUND),i:0,cred:40,res:[],done:false,opts:null};renderG()}
 function renderG(){
   $("#gCred").textContent=G.cred;$("#gMeter").style.width=G.cred+"%";
   $("#gRound").textContent=G.i<ROUND?`Objection ${G.i+1} of ${ROUND}`:"Round complete";
@@ -570,6 +777,9 @@ addEventListener("keydown",e=>{
   if(e.key===" "&&vis==="drill"&&D.mode==="flip"&&!D.flipped){e.preventDefault();D.flipped=true;renderD()}
 });
 
-chips();bars();stats();newRound();nextCard();newSpot();show(location.hash.slice(1));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{show(b.dataset.go,true);scrollTo({top:document.querySelector("nav").offsetTop-10})});
+$("#rehearse").onclick=function(){const on=document.body.classList.toggle("rh");document.querySelectorAll(".rv.shown").forEach(e=>e.classList.remove("shown"));this.setAttribute("aria-pressed",on);this.textContent=on?"Show all answers":"Rehearse: hide the answers";$("#rhint").textContent=on?"Say each one out loud, then tap it to check.":"Hide every answer, say it out loud, then tap to check."};
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest(".rv");if(r&&document.body.classList.contains("rh"))r.classList.add("shown")});
+setChips();chips();bars();stats();newRound();nextCard();newSpot();show(location.hash.slice(1));
 }
 </script>
